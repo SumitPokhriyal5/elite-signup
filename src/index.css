@@ -182,3 +182,17 @@
 @utility splash-veil {
   background: linear-gradient(to bottom, transparent 0%, #000000e6 62%, #000 100%);
 }
+
+/* Blob drift for the gradient mesh. Top level, not @theme — these are applied
+   through arbitrary animation utilities with per-blob duration and delay. */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(0.95);
+  }
+}
