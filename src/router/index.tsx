@@ -1,0 +1,54 @@
+import { createBrowserRouter } from 'react-router-dom'
+
+import { Framed, Root } from './layouts'
+import { RequireSuccess } from './guards'
+import { ROUTES } from '@/lib/routes'
+
+import { Splash } from '@/pages/Splash'
+import { Terms } from '@/pages/Terms'
+import { Blocked } from '@/pages/Blocked'
+import { Welcome } from '@/pages/Welcome'
+import { NotFound } from '@/pages/NotFound'
+import {
+  AgeStep,
+  EmailStep,
+  InviteStep,
+  NameStep,
+  OtpStep,
+  PronounsStep,
+  UsernameStep,
+} from '@/pages/steps'
+import { TokenPreview } from '@/dev/TokenPreview'
+
+export const router = createBrowserRouter([
+  {
+    element: <Root />,
+    children: [
+      { path: ROUTES.splash, element: <Splash /> },
+      {
+        element: <Framed />,
+        children: [
+          { path: ROUTES.terms, element: <Terms /> },
+          { path: ROUTES.email, element: <EmailStep /> },
+          { path: ROUTES.otp, element: <OtpStep /> },
+          { path: ROUTES.name, element: <NameStep /> },
+          { path: ROUTES.username, element: <UsernameStep /> },
+          { path: ROUTES.age, element: <AgeStep /> },
+          { path: ROUTES.pronouns, element: <PronounsStep /> },
+          { path: ROUTES.invite, element: <InviteStep /> },
+          { path: ROUTES.blocked, element: <Blocked /> },
+        ],
+      },
+      {
+        path: ROUTES.welcome,
+        element: (
+          <RequireSuccess>
+            <Welcome />
+          </RequireSuccess>
+        ),
+      },
+      ...(import.meta.env.DEV ? [{ path: '/dev/tokens', element: <TokenPreview /> }] : []),
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+])
