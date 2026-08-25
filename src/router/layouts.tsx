@@ -1,15 +1,18 @@
 import { Outlet } from 'react-router-dom'
 
 import { WizardProvider } from '@/features/signup/WizardContext'
+import { ToastProvider } from '@/components/ui/Toast'
 import { SplitLayout } from '@/components/layout/SplitLayout'
 import { RequireFlow } from './guards'
 
-/** Wraps the whole app in wizard state. */
+/** Wraps the whole app in wizard state + the toast viewport. */
 export function Root() {
   return (
-    <WizardProvider>
-      <Outlet />
-    </WizardProvider>
+    <ToastProvider>
+      <WizardProvider>
+        <Outlet />
+      </WizardProvider>
+    </ToastProvider>
   )
 }
 

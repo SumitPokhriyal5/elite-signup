@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { Framed, Root } from './layouts'
 import { RequireSuccess } from './guards'
 import { ROUTES } from '@/lib/routes'
+import { UiGallery } from '@/dev/UiGallery'
 
 import { Splash } from '@/pages/Splash'
 import { Terms } from '@/pages/Terms'
@@ -47,7 +48,8 @@ export const router = createBrowserRouter([
           </RequireSuccess>
         ),
       },
-      ...(import.meta.env.DEV ? [{ path: '/dev/tokens', element: <TokenPreview /> }] : []),
+      ...(import.meta.env.DEV ? [{ path: '/dev/tokens', element: <TokenPreview /> }, { path: '/dev/ui', element: <UiGallery /> },
+] : []),
       { path: '*', element: <NotFound /> },
     ],
   },
