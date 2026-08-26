@@ -4,14 +4,6 @@ import { Stub } from './_Stub'
 import { useWizard } from '@/features/signup/WizardContext'
 import { ROUTES } from '@/lib/routes'
 
-export const AgeStep = () => (
-  <Stub
-    heading="How many years have you been partying?"
-    label="Age"
-    helper="We need your age to verify you're eligible and help others know who they're connecting with."
-  />
-)
-
 export const PronounsStep = () => (
   <Stub
     heading="Which pronouns feel right for you?"

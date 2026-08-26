@@ -1,31 +1,44 @@
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 
 import { ScreenShell } from '@/components/layout/ScreenShell'
 import { WizardHeader } from '@/components/layout/WizardHeader'
+import { Button } from '@/components/ui/Button'
+import { AGE_MIN } from '@/lib/constants'
 import { ROUTES } from '@/lib/routes'
 
-/** Improvement #4 — the app silently accepts any age. SPEC.md §5.5. */
+type BlockedState = { from?: string; age?: number } | null
+
+/** Improvement #4. SPEC §5.5. */
 export function Blocked() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const state = location.state as BlockedState
+
+  // Reachable only by being turned away from the age step. Typing the URL
+  // directly, or landing here with no history state, sends you back.
+  if (state?.from !== 'age') return <Navigate to={ROUTES.age} replace />
 
   return (
     <ScreenShell
       header={<WizardHeader />}
       footer={
-        <button
-          type="button"
-          onClick={() => navigate(ROUTES.age)}
-          className="text-btn rounded-field h-btn border-fg w-full border uppercase transition hover:bg-white/10"
-        >
+        <Button variant="secondary" onClick={() => navigate(ROUTES.age)}>
           Go back
-        </button>
+        </Button>
       }
     >
-      <h1 className="text-heading mt-24">You need to be 18 or older</h1>
+      <h1 className="text-heading mt-16">You need to be {AGE_MIN} or older</h1>
+
       <p className="text-helper text-fg-helper mt-4">
-        Elite is an 18+ community for hosting and joining real-world parties. Come back when
+        Elite is an {AGE_MIN}+ community for hosting and joining real-world parties. Come back when
         you&rsquo;re old enough — the party isn&rsquo;t going anywhere.
       </p>
+
+      {typeof state.age === 'number' && (
+        <p className="text-helper text-fg-muted mt-6">
+          You told us you&rsquo;re {state.age}. If that was a typo, go back and enter it again.
+        </p>
+      )}
     </ScreenShell>
   )
 }
