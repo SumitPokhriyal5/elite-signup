@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 
-import { Framed, Root } from './layouts'
+import { Root } from './layouts'
+import { WizardLayout } from '@/features/signup/WizardLayout'
 import { RequireSuccess } from './guards'
 import { ROUTES } from '@/lib/routes'
 import { UiGallery } from '@/dev/UiGallery'
@@ -27,7 +28,7 @@ export const router = createBrowserRouter([
     children: [
       { path: ROUTES.splash, element: <Splash /> },
       {
-        element: <Framed />,
+        element: <WizardLayout />,
         children: [
           { path: ROUTES.terms, element: <Terms /> },
           { path: ROUTES.email, element: <EmailStep /> },
