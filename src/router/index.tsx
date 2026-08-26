@@ -5,6 +5,7 @@ import { WizardLayout } from '@/features/signup/WizardLayout'
 import { RequireSuccess } from './guards'
 import { ROUTES } from '@/lib/routes'
 import { UiGallery } from '@/dev/UiGallery'
+import { ValidationHarness } from '@/dev/ValidationHarness'
 
 import { Splash } from '@/pages/Splash'
 import { Terms } from '@/pages/Terms'
@@ -49,7 +50,7 @@ export const router = createBrowserRouter([
           </RequireSuccess>
         ),
       },
-      ...(import.meta.env.DEV ? [{ path: '/dev/tokens', element: <TokenPreview /> }, { path: '/dev/ui', element: <UiGallery /> },
+      ...(import.meta.env.DEV ? [{ path: '/dev/tokens', element: <TokenPreview /> }, { path: '/dev/ui', element: <UiGallery /> }, { path: '/dev/validation', element: <ValidationHarness /> },
 ] : []),
       { path: '*', element: <NotFound /> },
     ],

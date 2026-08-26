@@ -15,28 +15,26 @@ export function Checkbox({ label, error, id, className, ...props }: CheckboxProp
   return (
     <div>
       <div className="flex items-start gap-3">
-        <input
-          {...props}
-          type="checkbox"
-          id={inputId}
-          className="peer sr-only"
-          aria-invalid={error ? true : undefined}
-        />
-        <label
-          htmlFor={inputId}
-          className={cn(
-            'mt-0.5 grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-md border transition-colors',
-            'peer-focus-visible:shadow-[var(--focus-ring)]',
-            'peer-checked:border-fg peer-checked:bg-white',
-            error ? 'border-danger' : 'border-line hover:border-line-hover',
-            className,
-          )}
-        >
+        {/* The input IS the box — appearance-none lets us style it directly, and
+            keeps the SVG a true sibling so peer-checked: actually matches. */}
+        <span className="relative mt-0.5 inline-grid shrink-0 place-items-center">
+          <input
+            {...props}
+            type="checkbox"
+            id={inputId}
+            aria-invalid={error ? true : undefined}
+            className={cn(
+              'peer h-6 w-6 cursor-pointer appearance-none rounded-md border transition-colors',
+              'checked:border-fg checked:bg-white',
+              error ? 'border-danger' : 'border-line hover:border-line-hover',
+              className,
+            )}
+          />
           <svg
             viewBox="0 0 16 16"
-            className="h-4 w-4 scale-0 text-black transition-transform peer-checked:scale-100"
             fill="none"
             aria-hidden="true"
+            className="pointer-events-none absolute h-4 w-4 scale-0 text-black transition-transform duration-150 peer-checked:scale-100"
           >
             <path
               d="M3 8.5 6.5 12 13 4.5"
@@ -46,11 +44,13 @@ export function Checkbox({ label, error, id, className, ...props }: CheckboxProp
               strokeLinejoin="round"
             />
           </svg>
-        </label>
+        </span>
+
         <label htmlFor={inputId} className="text-helper text-fg cursor-pointer select-none">
           {label}
         </label>
       </div>
+
       {error && <p className="text-error text-danger mt-2">{error}</p>}
     </div>
   )
