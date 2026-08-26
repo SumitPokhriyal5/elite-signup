@@ -4,27 +4,6 @@ import { Stub } from './_Stub'
 import { useWizard } from '@/features/signup/WizardContext'
 import { ROUTES } from '@/lib/routes'
 
-export const EmailStep = () => (
-  <Stub
-    eyebrow=""
-    heading="Enter your email"
-    label="Email"
-    helper="We'll send a 6-digit code to confirm it's you."
-    primaryLabel="Proceed"
-  />
-)
-
-export const OtpStep = () => (
-  <Stub
-    eyebrow=""
-    heading="Enter OTP"
-    label="Code"
-    helper="A 6-digit code was sent to your email."
-    primaryLabel="Verify"
-    secondaryLabel="Go back"
-  />
-)
-
 export const NameStep = () => (
   <Stub
     heading={'"Name, please, for the party check!"'}
@@ -61,8 +40,7 @@ export const InviteStep = () => {
   const navigate = useNavigate()
   const { patch } = useWizard()
 
-  // Placeholder for the real submission in Step 13 — the /welcome guard
-  // requires a success status, so the stub has to set one.
+  // Placeholder for the real submission in Step 13.
   function submit() {
     patch({ submissionStatus: 'success' })
     navigate(ROUTES.welcome)
