@@ -4,22 +4,6 @@ import { Stub } from './_Stub'
 import { useWizard } from '@/features/signup/WizardContext'
 import { ROUTES } from '@/lib/routes'
 
-export const NameStep = () => (
-  <Stub
-    heading={'"Name, please, for the party check!"'}
-    label="Name"
-    helper="This is the name shown on members and requests. Cannot be changed later."
-  />
-)
-
-export const UsernameStep = () => (
-  <Stub
-    heading="Create a username that fits your vibe!"
-    label="Username"
-    helper="All your Superlatives and Invites will come your way with this name, so make it unforgettable!"
-  />
-)
-
 export const AgeStep = () => (
   <Stub
     heading="How many years have you been partying?"

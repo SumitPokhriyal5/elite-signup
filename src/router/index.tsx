@@ -12,16 +12,14 @@ import { Terms } from '@/pages/Terms'
 import { Blocked } from '@/pages/Blocked'
 import { Welcome } from '@/pages/Welcome'
 import { NotFound } from '@/pages/NotFound'
-import {
-  AgeStep,
-  InviteStep,
-  NameStep,
-  PronounsStep,
-  UsernameStep,
-} from '@/pages/steps'
+
+
+import { TokenPreview } from '@/dev/TokenPreview'
+import { AgeStep, InviteStep, PronounsStep } from '@/pages/steps'
 import { EmailStep } from '@/features/signup/steps/EmailStep'
 import { OtpStep } from '@/features/signup/steps/OtpStep'
-import { TokenPreview } from '@/dev/TokenPreview'
+import { NameStep } from '@/features/signup/steps/NameStep'
+import { UsernameStep } from '@/features/signup/steps/UsernameStep'
 
 export const router = createBrowserRouter([
   {
