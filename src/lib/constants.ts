@@ -34,3 +34,4 @@ export const TIMING = {
 
 export const AGE_MIN = 18
 export const AGE_MAX = 100
+export const SPLASH_SEEN_KEY = 'elite.splash.seen'

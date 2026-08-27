@@ -38,8 +38,8 @@ export function ScreenShell({
         className={cn(
           'relative z-10 mx-auto flex w-full flex-1 flex-col',
           'px-gutter pt-gutter',
-          'md:max-w-[520px] md:justify-center md:px-8 md:py-12',
-          'lg:max-w-[480px]',
+          'md:max-w-130 md:justify-center md:px-8 md:py-12',
+          'lg:max-w-120',
         )}
       >
         <div

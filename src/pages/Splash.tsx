@@ -5,14 +5,13 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { BrandMark } from '@/components/layout/BrandMark'
 import { GradientMesh } from '@/components/layout/GradientMesh'
 import { Button } from '@/components/ui/Button'
-import { BRAND, TIMING } from '@/lib/constants'
+import { BRAND, SPLASH_SEEN_KEY, TIMING } from '@/lib/constants'
 import { ROUTES } from '@/lib/routes'
 
-const SEEN_KEY = 'elite.splash.seen'
 
 function alreadySeen() {
   try {
-    return window.sessionStorage.getItem(SEEN_KEY) === '1'
+    return window.sessionStorage.getItem(SPLASH_SEEN_KEY) === '1'
   } catch {
     return false
   }
@@ -34,7 +33,7 @@ export function Splash() {
     const timer = window.setTimeout(() => {
       setReady(true)
       try {
-        window.sessionStorage.setItem(SEEN_KEY, '1')
+        window.sessionStorage.setItem(SPLASH_SEEN_KEY, '1')
       } catch {
         /* private mode — the splash simply replays next time */
       }
