@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 import { ScreenShell } from '@/components/layout/ScreenShell'
@@ -38,6 +38,7 @@ export function StepScreen({
 }: StepScreenProps) {
   const { goBack, stepNumber, stepLabel, totalSteps } = useStepNavigation()
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const formId = useId()
 
   // AnimatePresence remounts on every step, so a mount effect is the step change.
   useEffect(() => {
@@ -54,7 +55,14 @@ export function StepScreen({
       }
       footer={
         <>
-          <Button onClick={onPrimary} disabled={primaryDisabled} loading={loading}>
+          {/* form= associates the button with a form it isn't nested inside,
+              so Enter in any field submits and the footer stays pinned */}
+          <Button
+            type="submit"
+            form={formId}
+            disabled={primaryDisabled}
+            loading={loading}
+          >
             {primaryLabel}
           </Button>
           <Button variant="secondary" onClick={onSecondary ?? goBack} disabled={loading}>
@@ -63,9 +71,10 @@ export function StepScreen({
         </>
       }
     >
-      {/* Announced on every step change so SR users aren't silently relocated */}
+      {/* Position only — the heading itself is announced by receiving focus,
+          so repeating it here would double up */}
       <span aria-live="polite" className="sr-only">
-        {stepNumber ? `Step ${stepNumber} of ${totalSteps}. ${heading}` : heading}
+        {stepNumber ? `Step ${stepNumber} of ${totalSteps}` : ''}
       </span>
 
       <h1 ref={headingRef} tabIndex={-1} className="text-heading mt-10 outline-none">
@@ -74,7 +83,17 @@ export function StepScreen({
 
       {banner && <div className="mt-5">{banner}</div>}
 
-      <div className="mt-8 space-y-6">{children}</div>
+      <form
+        id={formId}
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (!primaryDisabled && !loading) onPrimary()
+        }}
+        className="mt-8 space-y-6"
+      >
+        {children}
+      </form>
     </ScreenShell>
   )
 }

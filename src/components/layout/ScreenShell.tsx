@@ -25,7 +25,7 @@ export function ScreenShell({
   return (
     <div
       className={cn(
-        'relative flex min-h-dvh flex-col',
+        'relative flex min-h-dvh flex-col overflow-x-clip',
         variant === 'splash' ? 'splash-mesh' : 'bg-bg',
         className,
       )}
@@ -53,8 +53,9 @@ export function ScreenShell({
 
           {footer && (
             <div
+              data-screen-footer
               className={cn(
-                'sticky bottom-0 z-20 flex flex-col gap-3 pb-6 pt-6',
+                'sticky bottom-0 z-20 flex flex-col gap-3 pt-6 pb-6',
                 variant === 'splash' ? '' : 'bg-bg',
                 'md:static md:bg-transparent md:pb-0',
               )}

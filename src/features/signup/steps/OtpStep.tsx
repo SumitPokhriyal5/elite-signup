@@ -135,7 +135,7 @@ export function OtpStep() {
         <button
           type="button"
           onClick={goBack}
-          className="text-accent underline underline-offset-4"
+          className="text-accent inline-flex min-h-11 items-center px-1 underline underline-offset-4"
         >
           Change
         </button>
@@ -168,7 +168,7 @@ export function OtpStep() {
             type="button"
             onClick={resend}
             disabled={cooldown.active || resends >= MAX_RESENDS || resending}
-            className="text-error text-fg-muted enabled:hover:text-fg shrink-0 underline underline-offset-4 disabled:no-underline"
+            className="text-error text-fg-muted enabled:hover:text-fg inline-flex min-h-11 shrink-0 items-center underline underline-offset-4 disabled:no-underline"
           >
             {resendLabel}
           </button>

@@ -5,12 +5,7 @@ import { StepScreen } from '../StepScreen'
 import { useStepNavigation } from '../useStepNavigation'
 import { useWizard } from '../WizardContext'
 import { useUsernameAvailability } from '../useUsernameAvailability'
-import {
-  stepFormOptions,
-  suggestUsernames,
-  usernameSchema,
-  type UsernameValues,
-} from '../schemas'
+import { stepFormOptions, suggestUsernames, usernameSchema, type UsernameValues } from '../schemas'
 import { Spinner } from '@/components/ui/Spinner'
 import { TextField } from '@/components/ui/TextField'
 import { usernameMask } from '@/lib/masks'
@@ -42,7 +37,7 @@ export function UsernameStep() {
 
   const suffix =
     status === 'checking' ? (
-      <Spinner className="h-4 w-4 text-fg-muted" />
+      <Spinner className="text-fg-muted h-4 w-4" />
     ) : status === 'available' ? (
       <span className="text-success">✓</span>
     ) : status === 'taken' ? (
@@ -79,8 +74,7 @@ export function UsernameStep() {
           maxLength={20}
           suffix={suffix}
           error={
-            errors.username?.message ??
-            (status === 'taken' ? `@${username} is taken.` : undefined)
+            errors.username?.message ?? (status === 'taken' ? `@${username} is taken.` : undefined)
           }
           hint={
             status === 'available'
@@ -109,7 +103,7 @@ export function UsernameStep() {
                     shouldTouch: true,
                   })
                 }
-                className="text-error border-line hover:border-fg rounded-full border px-3 py-1.5 transition-colors"
+                className="text-error border-line hover:border-fg inline-flex min-h-11 items-center rounded-full border px-3 transition-colors"
               >
                 @{suggestion}
               </button>

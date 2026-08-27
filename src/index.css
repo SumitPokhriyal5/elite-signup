@@ -16,12 +16,12 @@
   --text-eyebrow--font-weight: 700;
   --text-eyebrow--letter-spacing: 0.1em;
 
-  --text-splash: 2.125rem;
+  --text-splash: clamp(2rem, 1.45rem + 2.6vw, 3rem);
   --text-splash--line-height: 1.1;
   --text-splash--font-weight: 700;
   --text-splash--letter-spacing: 0.02em;
 
-  --text-heading: 1.75rem;
+  --text-heading: clamp(1.625rem, 1.35rem + 1.2vw, 2rem);
   --text-heading--line-height: 1.25;
   --text-heading--font-weight: 700;
   --text-heading--letter-spacing: -0.01em;
@@ -80,10 +80,10 @@
   --radius-field: 10px;
   --radius-card: 14px;
 
-  --spacing-field: 3.5rem;   /* 56px  input height  */
-  --spacing-btn: 3.625rem;   /* 58px  button height */
-  --spacing-otp: 3rem;       /* 48px  OTP box width */
-  --spacing-gutter: 1.5rem;  /* 24px  page gutter   */
+  --spacing-field: 3.5rem; /* 56px  input height  */
+  --spacing-btn: 3.625rem; /* 58px  button height */
+  --spacing-otp: 3rem; /* 48px  OTP box width */
+  --spacing-gutter: 1.5rem; /* 24px  page gutter   */
 
   /* Motion -------------------------------------------------------- */
   --ease-wizard: cubic-bezier(0.22, 1, 0.36, 1);
@@ -92,16 +92,33 @@
   --animate-fade-up: fade-up 160ms ease-out;
 
   @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-8px);
+    }
+    40% {
+      transform: translateX(8px);
+    }
+    60% {
+      transform: translateX(-5px);
+    }
+    80% {
+      transform: translateX(5px);
+    }
   }
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(-4px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -165,11 +182,28 @@
 
   /* SPEC §3.4 */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+    /* Focused field must clear the pinned footer when the on-screen keyboard
+     pushes the viewport up */
+  input,
+  textarea,
+  select,
+  [role='group'] {
+    scroll-margin-bottom: 9rem;
+  }
+
+  /* Landscape phones have no room for a pinned footer — let it scroll away */
+  @media (max-height: 560px) and (orientation: landscape) {
+    [data-screen-footer] {
+      position: static;
     }
   }
 }

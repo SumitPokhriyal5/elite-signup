@@ -24,7 +24,7 @@ const VARIANTS: Record<Variant, string> = {
     'disabled:border-line disabled:text-fg-disabled',
   ),
   ghost: cn(
-    'h-auto py-1 text-fg-muted underline-offset-4',
+    'min-h-11 py-2 text-fg-muted underline-offset-4',
     'hover:enabled:text-fg hover:enabled:underline',
     'disabled:text-fg-disabled',
   ),
