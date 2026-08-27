@@ -83,21 +83,33 @@ export function InviteStep() {
 
   const hint =
     status === 'invalid'
-      ? { tone: 'warning' as const, message: "That code isn't valid. You can still sign up without one." }
+      ? {
+          tone: 'warning' as const,
+          message: "That code isn't valid. You can still sign up without one.",
+        }
       : status === 'expired'
-        ? { tone: 'warning' as const, message: 'This code has expired. You can still sign up without one.' }
+        ? {
+            tone: 'warning' as const,
+            message: 'This code has expired. You can still sign up without one.',
+          }
         : status === 'error'
-          ? { tone: 'warning' as const, message: "Couldn't check that code. You can still sign up." }
+          ? {
+              tone: 'warning' as const,
+              message: "Couldn't check that code. You can still sign up.",
+            }
           : undefined
 
+  const failed = state.submissionStatus === 'error'
   return (
     <StepScreen
       eyebrow="Almost there"
       heading="One last thing"
       banner={
-        banner ? <Banner action={{ label: 'Retry', onClick: () => void submit() }}>{banner}</Banner> : undefined
+        banner ? (
+          <Banner action={{ label: 'Retry', onClick: () => void submit() }}>{banner}</Banner>
+        ) : undefined
       }
-      primaryLabel="Sign up"
+      primaryLabel={failed ? 'Try again' : 'Sign up'}
       onPrimary={submit}
       primaryDisabled={status === 'checking'}
       loading={submitting}

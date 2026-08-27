@@ -35,3 +35,6 @@ export const TIMING = {
 export const AGE_MIN = 18
 export const AGE_MAX = 100
 export const SPLASH_SEEN_KEY = 'elite.splash.seen'
+
+/** Every new member starts with 10 Honorary Vibe Tokens. */
+export const BASE_HVT = 10
