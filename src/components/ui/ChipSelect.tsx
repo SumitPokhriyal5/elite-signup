@@ -14,6 +14,8 @@ type ChipSelectProps = {
   exclusive?: string[]
   allowCustom?: boolean
   customPlaceholder?: string
+  /** Return an error message to reject, or null to accept. */
+  validateCustom?: (value: string) => string | null
   onLimit?: () => void
   label?: string
 }
@@ -26,11 +28,13 @@ export function ChipSelect({
   exclusive = [],
   allowCustom = false,
   customPlaceholder = 'e.g. They/Them',
+  validateCustom,
   onLimit,
   label = 'Options',
 }: ChipSelectProps) {
   const [customOpen, setCustomOpen] = useState(false)
   const [draft, setDraft] = useState('')
+  const [customError, setCustomError] = useState<string | null>(null)
 
   const custom = value.filter((v) => !options.some((o) => o.value === v))
 
@@ -51,17 +55,27 @@ export function ChipSelect({
     onChange([...cleaned, option])
   }
 
+  function closeCustom() {
+    setCustomOpen(false)
+    setDraft('')
+    setCustomError(null)
+  }
+
   function addCustom() {
     const trimmed = draft.trim()
-    if (!trimmed) return
+    const message = validateCustom?.(trimmed) ?? null
+    if (message) {
+      setCustomError(message)
+      return
+    }
+
     const cleaned = value.filter((v) => !exclusive.includes(v))
     if (max && cleaned.length >= max) {
       onLimit?.()
       return
     }
     if (!cleaned.includes(trimmed)) onChange([...cleaned, trimmed])
-    setDraft('')
-    setCustomOpen(false)
+    closeCustom()
   }
 
   return (
@@ -100,30 +114,40 @@ export function ChipSelect({
       </div>
 
       {allowCustom && customOpen && (
-        <div className="mt-3 flex gap-2">
-          <input
-            autoFocus
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                addCustom()
-              }
-              if (e.key === 'Escape') setCustomOpen(false)
-            }}
-            placeholder={customPlaceholder}
-            maxLength={20}
-            aria-label="Custom value"
-            className="rounded-field border-line focus:border-fg text-field placeholder:text-fg-disabled h-12 w-full border bg-transparent px-4 outline-none"
-          />
-          <button
-            type="button"
-            onClick={addCustom}
-            className="text-btn rounded-field shrink-0 bg-white px-5 uppercase text-black"
-          >
-            Add
-          </button>
+        <div className="mt-3">
+          <div className="flex gap-2">
+            <input
+              autoFocus
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value)
+                if (customError) setCustomError(null)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  addCustom()
+                }
+                if (e.key === 'Escape') closeCustom()
+              }}
+              placeholder={customPlaceholder}
+              maxLength={20}
+              aria-label="Custom value"
+              aria-invalid={customError ? true : undefined}
+              className={cn(
+                'rounded-field text-field placeholder:text-fg-disabled h-12 w-full border bg-transparent px-4 outline-none',
+                customError ? 'border-danger' : 'border-line focus:border-fg',
+              )}
+            />
+            <button
+              type="button"
+              onClick={addCustom}
+              className="text-btn rounded-field shrink-0 bg-white px-5 uppercase text-black"
+            >
+              Add
+            </button>
+          </div>
+          {customError && <p className="text-error text-danger mt-2">{customError}</p>}
         </div>
       )}
     </div>

@@ -15,12 +15,13 @@ import { NotFound } from '@/pages/NotFound'
 
 
 import { TokenPreview } from '@/dev/TokenPreview'
-import { InviteStep, PronounsStep } from '@/pages/steps'
 import { EmailStep } from '@/features/signup/steps/EmailStep'
 import { OtpStep } from '@/features/signup/steps/OtpStep'
 import { NameStep } from '@/features/signup/steps/NameStep'
 import { UsernameStep } from '@/features/signup/steps/UsernameStep'
 import { AgeStep } from '@/features/signup/steps/AgeStep'
+import { PronounsStep } from '@/features/signup/steps/PronounsStep'
+import { InviteStep } from '@/features/signup/steps/InviteStep'
 
 export const router = createBrowserRouter([
   {
