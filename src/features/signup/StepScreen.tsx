@@ -6,6 +6,7 @@ import { WizardHeader } from '@/components/layout/WizardHeader'
 import { Button } from '@/components/ui/Button'
 import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useStepNavigation } from './useStepNavigation'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 type StepScreenProps = {
   heading: string
@@ -39,6 +40,7 @@ export function StepScreen({
   const { goBack, stepNumber, stepLabel, totalSteps } = useStepNavigation()
   const headingRef = useRef<HTMLHeadingElement>(null)
   const formId = useId()
+  useDocumentTitle(`${stepLabel ?? heading} · Elite`)
 
   // AnimatePresence remounts on every step, so a mount effect is the step change.
   useEffect(() => {
@@ -57,12 +59,7 @@ export function StepScreen({
         <>
           {/* form= associates the button with a form it isn't nested inside,
               so Enter in any field submits and the footer stays pinned */}
-          <Button
-            type="submit"
-            form={formId}
-            disabled={primaryDisabled}
-            loading={loading}
-          >
+          <Button type="submit" form={formId} disabled={primaryDisabled} loading={loading}>
             {primaryLabel}
           </Button>
           <Button variant="secondary" onClick={onSecondary ?? goBack} disabled={loading}>

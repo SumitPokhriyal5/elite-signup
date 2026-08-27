@@ -31,7 +31,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const toast = useCallback(
     (message: string, kind: ToastKind = 'error') => {
       const id = nextId.current++
-      setToasts((prev) => [...prev, { id, kind, message }])
+      setToasts((prev) => [...prev, { id, kind, message }].slice(-3))
       window.setTimeout(() => dismiss(id), 5000)
     },
     [dismiss],

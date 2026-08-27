@@ -11,10 +11,12 @@ import { useWizard } from '@/features/signup/WizardContext'
 import { TERMS_BODY } from '@/lib/constants'
 import { TERMS_SECTIONS } from '@/lib/terms'
 import { FLOW_ORDER, ROUTES } from '@/lib/routes'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 export function Terms() {
   const navigate = useNavigate()
   const { state, patch, reachIndex } = useWizard()
+  useDocumentTitle('Terms and Conditions · Elite')
 
   const [checked, setChecked] = useState(state.termsAccepted)
   const [showFull, setShowFull] = useState(false)
@@ -65,7 +67,7 @@ export function Terms() {
           tabIndex={0}
           role="region"
           aria-label="Terms summary"
-          className="max-h-[46vh] overflow-y-auto pr-1 md:max-h-[40vh]"
+          className="max-h-[46vh] overflow-y-auto overscroll-contain pr-1 md:max-h-[40vh]"
           style={{
             // Fade the tail while there's more to read — a solid overlay would
             // sit on the card background and look like a band.

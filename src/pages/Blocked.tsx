@@ -5,6 +5,7 @@ import { WizardHeader } from '@/components/layout/WizardHeader'
 import { Button } from '@/components/ui/Button'
 import { AGE_MIN } from '@/lib/constants'
 import { ROUTES } from '@/lib/routes'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 type BlockedState = { from?: string; age?: number } | null
 
@@ -12,6 +13,7 @@ type BlockedState = { from?: string; age?: number } | null
 export function Blocked() {
   const navigate = useNavigate()
   const location = useLocation()
+  useDocumentTitle('Age requirement · Elite')
   const state = location.state as BlockedState
 
   // Reachable only by being turned away from the age step. Typing the URL

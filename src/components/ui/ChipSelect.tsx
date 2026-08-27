@@ -91,7 +91,7 @@ export function ChipSelect({
               aria-checked={selected}
               onClick={() => toggle(o.value)}
               className={cn(
-                'text-field rounded-full border px-4 py-2 transition-colors',
+                'text-field rounded-full border px-4 py-2 transition active:scale-[0.97]',
                 selected
                   ? 'border-fg bg-white text-black'
                   : 'border-line text-fg hover:border-line-hover hover:bg-white/5',
@@ -142,7 +142,7 @@ export function ChipSelect({
             <button
               type="button"
               onClick={addCustom}
-              className="text-btn rounded-field shrink-0 bg-white px-5 uppercase text-black"
+              className="text-btn rounded-field shrink-0 bg-white px-5 text-black uppercase"
             >
               Add
             </button>

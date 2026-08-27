@@ -206,6 +206,20 @@
       position: static;
     }
   }
+    /* Kills the 300ms tap delay and double-tap zoom on touch devices */
+  button,
+  a,
+  label,
+  input,
+  [role='button'],
+  [role='checkbox'] {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-accent);
+  }
 }
 
 @utility splash-mesh {

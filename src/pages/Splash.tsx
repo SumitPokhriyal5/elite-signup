@@ -7,6 +7,7 @@ import { GradientMesh } from '@/components/layout/GradientMesh'
 import { Button } from '@/components/ui/Button'
 import { BRAND, SPLASH_SEEN_KEY, TIMING } from '@/lib/constants'
 import { ROUTES } from '@/lib/routes'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 
 function alreadySeen() {
@@ -25,6 +26,7 @@ export function Splash() {
   const [ready, setReady] = useState(alreadySeen)
   // Flips on the next frame so the width transition actually animates.
   const [armed, setArmed] = useState(false)
+  useDocumentTitle('Elite — An app only for extroverts')
 
   useEffect(() => {
     if (ready) return

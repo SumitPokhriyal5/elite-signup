@@ -10,6 +10,7 @@ import { Modal } from '@/components/ui/Modal'
 import { useWizard } from '@/features/signup/WizardContext'
 import { BASE_HVT, SPLASH_SEEN_KEY } from '@/lib/constants'
 import { ROUTES } from '@/lib/routes'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 function SuccessMark() {
   const reduced = useReducedMotion()
@@ -61,6 +62,7 @@ export function Welcome() {
   const navigate = useNavigate()
   const { state, reset } = useWizard()
   const [showApp, setShowApp] = useState(false)
+  useDocumentTitle("You're in · Elite")
 
   const tokens = BASE_HVT + state.inviteBonus
 

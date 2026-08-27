@@ -49,7 +49,7 @@ export function Button({
       aria-busy={loading || undefined}
       className={cn(
         'text-btn relative inline-flex items-center justify-center uppercase',
-        'transition-colors duration-150 disabled:cursor-not-allowed',
+        'transition duration-150 active:enabled:scale-[0.99] disabled:cursor-not-allowed',
         fullWidth && variant !== 'ghost' && 'w-full',
         VARIANTS[variant],
         className,
